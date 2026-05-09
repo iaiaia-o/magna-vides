@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cúpula Magna · La bóveda de la viña</title>
+
+  <!-- Fuentes Google -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --fondo: #15130f;
+      --marfil: #F3EBDD;
+      --champagne: #B89A63;
+      --champagne-suave: #D6C3A0;
+      --taupe: #8D806C;
+      --sombra: rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 50% 20%, rgba(184, 154, 99, 0.22), transparent 34%),
+        linear-gradient(180deg, #252117 0%, #15130f 55%, #0d0c09 100%);
+      color: var(--marfil);
+      font-family: "Inter", sans-serif;
+      padding: 40px 20px 70px;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .image-card {
+      position: relative;
+      border-radius: 28px;
+      overflow: hidden;
+      background: #211d16;
+      box-shadow:
+        0 40px 90px var(--sombra),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+
+    .image-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(0,0,0,0.05), rgba(0,0,0,0.35)),
+        radial-gradient(circle at 45% 35%, transparent 35%, rgba(0,0,0,0.22) 100%);
+      pointer-events: none;
+    }
+
+    .image-card img {
+      width: 100%;
+      display: block;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+    }
+
+    .content {
+      padding: 20px 0;
+    }
+
+    .label {
+      font-size: 0.76rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--champagne-suave);
+      margin-bottom: 26px;
+    }
+
+    h1 {
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 600;
+      font-size: clamp(4.2rem, 8vw, 8.4rem);
+      line-height: 0.88;
+      letter-spacing: 0.035em;
+      color: var(--champagne);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 400;
+      font-size: clamp(1.6rem, 3vw, 2.7rem);
+      line-height: 1.1;
+      color: var(--marfil);
+      margin-bottom: 34px;
+    }
+
+    .line {
+      width: 96px;
+      height: 1px;
+      background: linear-gradient(90deg, var(--champagne), transparent);
+      margin-bottom: 34px;
+    }
+
+    .description {
+      max-width: 520px;
+      font-size: 1rem;
+      line-height: 1.85;
+      color: rgba(243, 235, 221, 0.82);
+      margin-bottom: 34px;
+    }
+
+    .quote {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.65rem;
+      line-height: 1.35;
+      color: var(--champagne-suave);
+      max-width: 520px;
+      margin-bottom: 40px;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .pill {
+      border: 1px solid rgba(214, 195, 160, 0.28);
+      color: rgba(243, 235, 221, 0.78);
+      padding: 10px 15px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(8px);
+    }
+
+    .explanation {
+      grid-column: 1 / -1;
+      max-width: 860px;
+      margin: 56px auto 0;
+      padding: 46px 52px;
+      border-top: 1px solid rgba(214, 195, 160, 0.24);
+      border-bottom: 1px solid rgba(214, 195, 160, 0.16);
+      text-align: center;
+      background: rgba(255, 255, 255, 0.025);
+      border-radius: 24px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.18);
+    }
+
+    .explanation h3 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 400;
+      color: var(--champagne);
+      margin-bottom: 22px;
+    }
+
+    .explanation p {
+      font-size: 1rem;
+      line-height: 1.9;
+      color: rgba(243, 235, 221, 0.78);
+      margin-bottom: 18px;
+    }
+
+    .explanation p:last-child {
+      margin-bottom: 0;
+    }
+
+    .footer {
+      margin-top: 44px;
+      text-align: center;
+      color: rgba(243, 235, 221, 0.36);
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 900px) {
+      body {
+        padding: 28px 18px 56px;
+      }
+
+      .page {
+        grid-template-columns: 1fr;
+        gap: 34px;
+      }
+
+      .content {
+        text-align: center;
+      }
+
+      .description,
+      .quote {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .line {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .meta {
+        justify-content: center;
+      }
+
+      .explanation {
+        margin-top: 34px;
+        padding: 34px 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="page">
+
+    <section class="image-card">
+      <!-- Sustituye esta ruta por el nombre de tu imagen final -->
+      <img src="Cover-Page.jpg" alt="Cúpula Magna, objeto cerámico ritual con cuatro copas invertidas">
+    </section>
+
+    <section class="content">
+      <div class="label">CAPERUCITA × MAGNA VIDES</div>
+
+      <h1>Cúpula Magna</h1>
+
+      <h2>La bóveda de la viña</h2>
+
+      <div class="line"></div>
+
+      <p class="description">
+        Una pieza cerámica ritual creada para reunir cuatro copas bajo una misma forma.
+        Su cúpula evoca los brazos antiguos de las viñas y convierte el primer gesto
+        del vino en una ceremonia de comunidad, gratitud y encuentro.
+      </p>
+
+      <p class="quote">
+        Cuatro copas bajo una misma viña.
+      </p>
+
+      <div class="meta">
+        <span class="pill">Objeto ritual</span>
+        <span class="pill">Cerámica</span>
+        <span class="pill">Vino compartido</span>
+        <span class="pill">Comunidad</span>
+      </div>
+    </section>
+
+    <section class="explanation">
+      <h3>El rito de la comunidad</h3>
+
+      <p>
+        Cúpula Magna nace como una pieza simbólica para Magna Vides: una pequeña bóveda
+        cerámica que reúne cuatro copas bajo una misma viña. Sus grabados evocan los brazos
+        retorcidos de las cepas antiguas, mientras su forma convierte el gesto de servir vino
+        en una invitación a compartir.
+      </p>
+
+      <p>
+        La pieza recuerda que una copa llega cargada de tierra, tiempo, manos, pueblo,
+        vendimia y conversación. Cuatro copas, una misma cúpula, un encuentro compartido:
+        el vino como comunidad visible.
+      </p>
+    </section>
+
+  </main>
+
+  <div class="footer">
+    Diseño para una experiencia gourmet de comunidad. <br> Propiedad intelectual y todos los derechos reservados
+  </div>
+
+</body>
+</html>
+```
